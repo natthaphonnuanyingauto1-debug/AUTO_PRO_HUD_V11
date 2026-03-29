@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Auto Pro HUD V1</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: black;
+    overflow: hidden;
+}
+
+/* LOGIN */
+#login {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #020617;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+#code {
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid;
+    background: black;
+    color: white;
+    animation: rgbBorder 3s linear infinite;
+}
+
+@keyframes rgbBorder {
+    0% { border-color: red; box-shadow: 0 0 10px red; }
+    25% { border-color: lime; box-shadow: 0 0 10px lime; }
+    50% { border-color: cyan; box-shadow: 0 0 10px cyan; }
+    75% { border-color: magenta; box-shadow: 0 0 10px magenta; }
+    100% { border-color: red; box-shadow: 0 0 10px red; }
+}
+
+button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #22c55e;
+    color: white;
+    cursor: pointer;
+}
+
+/* HUD */
+#hud {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 320px;
+    background: #0f172a;
+    color: white;
+    border-radius: 15px;
+    display: none;
+    box-shadow: 0 0 20px black;
+}
+
+.header {
+    padding: 10px;
+    background: #1e293b;
+    border-radius: 15px 15px 0 0;
+    text-align: center;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    align-items: center;
+}
+
+.footer {
+    text-align: right;
+    font-size: 10px;
+    padding: 10px;
+    opacity: 0.5;
+}
+
+/* BOOST */
+#boostText {
+    font-size: 12px;
+    color: #22c55e;
+    margin-left: 10px;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+    <div class="login-box">
+        <h3>Enter Code</h3>
+        <input type="password" id="code">
+        <br>
+        <button onclick="login()">Enter</button>
+        <p id="error" style="color:red;"></p>
+    </div>
+</div>
+
+<!-- HUD -->
+<div id="hud">
+    <div class="header">Auto Pro HUD V1</div>
+
+    <div class="row">
+        <span>ดูดหัว 75%</span>
+        <input type="checkbox">
+    </div>
+
+    <div class="row">
+        <span>ช่วยลาก 65%</span>
+        <input type="checkbox">
+    </div>
+
+    <div class="row">
+        <span>บูส FPS</span>
+        <div style="display:flex;align-items:center;">
+            <input type="checkbox" onclick="toggleBoost(this)">
+            <span id="boostText">BOOSTED 🚀</span>
+        </div>
+    </div>
+
+    <div class="row">
+        <span>กันแบน</span>
+        <input type="checkbox">
+    </div>
+
+    <div class="row">
+        <span>กันดำ</span>
+        <input type="checkbox">
+    </div>
+
+    <div class="footer">BY AutoNTP</div>
+</div>
+
+<script>
+// LOGIN + Easter Egg
+function login(){
+    let code = document.getElementById("code").value;
+
+    // 🔥 LOSO Easter Egg
+    if(code.toLowerCase() === "loso"){
+        document.getElementById("error").innerText = "ใจสั่งมา... 😎";
+
+        setTimeout(() => {
+            window.location.href = "https://www.youtube.com/watch?v=F0c2V8r6s9Y";
+        }, 1000);
+
+        return;
+    }
+
+    // 🔒 รหัสจริง
+    if(code === "MHK1"){
+        document.getElementById("login").style.display = "none";
+        document.getElementById("hud").style.display = "block";
+    } else {
+        document.getElementById("error").innerText = "รหัสผิด!";
+
+        if(navigator.vibrate){
+            navigator.vibrate(300);
+        }
+    }
+}
+
+// BOOST
+function toggleBoost(el){
+    let text = document.getElementById("boostText");
+
+    if(el.checked){
+        text.style.display = "inline";
+
+        setTimeout(() => {
+            text.style.display = "none";
+        }, 2000);
+    } else {
+        text.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
